@@ -24,6 +24,10 @@ The same pipeline is implemented three ways so the framework differences can be 
 
 The UI should lead with the brief. The implementation comparison belongs under the hood, where it can help builders without confusing readers.
 
+## Read a published source pack
+
+Choose **Three claims about coding-agent costs** in the app to compare a product launch with two research abstracts from December 1–7, 2026. Each card contains a short excerpt and its original source. The papers tested different systems. A framing label for those excerpts carries no verdict on the publishers or the relative speed of their products. The other story packs retain their synthetic reference labels. [GitHub launch](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) · [HarnessTax](https://arxiv.org/abs/2612.05657v1) · [Freehand](https://arxiv.org/abs/2612.02442v1)
+
 ## Live app
 
 Live Streamlit app: <https://news-bias-multi-agent-pipeline.streamlit.app/>

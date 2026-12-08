@@ -11,13 +11,13 @@ class DemoCase:
     slug: str
     title: str
     subject: str
-    expected_label: str
+    expected_label: str | None
     description: str
     articles: tuple[Article, ...]
 
 
-def _article(title: str, source: str, text: str) -> Article:
-    url = f"demo://{source.lower().replace(' ', '-')}/{title.lower().replace(' ', '-')}"
+def _article(title: str, source: str, text: str, *, url: str | None = None) -> Article:
+    url = url or f"demo://{source.lower().replace(' ', '-')}/{title.lower().replace(' ', '-')}"
     return Article(
         id=article_id_for(url),
         title=title,
@@ -28,6 +28,33 @@ def _article(title: str, source: str, text: str) -> Article:
 
 
 DEMO_CASES: tuple[DemoCase, ...] = (
+    DemoCase(
+        slug="coding-agent-costs-dec-2026",
+        title="Three claims about coding-agent costs · Dec 1–7, 2026",
+        subject="How do a product launch and two research abstracts frame coding-agent costs?",
+        expected_label=None,
+        description=(
+            "Three short excerpts from public primary sources, each covering a different experiment. "
+            "The result describes the selected language. There is no human reference label for this pack."
+        ),
+        articles=(
+            _article(
+                "Dec 7 · Per-turn routing", "GitHub",
+                "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task.",
+                url="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+            ),
+            _article(
+                "Dec 3 · Cross-harness results", "HarnessTax authors",
+                "Models also perform competitively outside their provider's harness, often at a lower cost.",
+                url="https://arxiv.org/abs/2612.05657v1",
+            ),
+            _article(
+                "Dec 1 · Fixed presets", "Freehand authors",
+                "For weaker models these presets are a crutch; for frontier models they become a cage.",
+                url="https://arxiv.org/abs/2612.02442v1",
+            ),
+        ),
+    ),
     DemoCase(
         slug="climate-policy",
         title="Climate policy funding fight",

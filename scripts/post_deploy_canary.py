@@ -43,6 +43,12 @@ def check_story_pack_variance() -> list[str]:
             provider="heuristic",
             fixture_articles=list(case.articles),
         )
+        if case.expected_label is None:
+            if {item.url for item in trace.articles} != {item.url for item in case.articles}:
+                errors.append(f"{case.slug}: public source identities changed")
+            if trace.citation_errors:
+                errors.append(f"{case.slug}: citation errors in public source pack")
+            continue
         labels.append(trace.report.final_label)
         confidences.append(round(trace.report.confidence, 2))
         if case.expected_label != trace.report.final_label:
