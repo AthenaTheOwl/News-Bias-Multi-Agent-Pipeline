@@ -138,6 +138,37 @@ def _article_title(trace: PipelineTrace, article_id: str) -> str:
     return f"{article.source}: {article.title}"
 
 
+def _render_source_comparison(subject: str, articles: list[Article]) -> None:
+    sources = list(dict.fromkeys(article.source for article in articles))
+    if len(sources) < 2:
+        return
+    with st.expander("What changes if one source is removed?"):
+        st.caption(
+            "Read the selected passages, then compare the complete pack with each source held out. "
+            "Every row uses the same local keyword rules. Matching labels can hide differences in emphasis."
+        )
+        for article in articles:
+            byline = f"{article.source} · {article.title}"
+            if article.url.startswith("https://"):
+                st.markdown(f"[{byline}]({article.url})")
+            else:
+                st.write(byline)
+            st.write(article.text)
+        if st.button("Compare source selections"):
+            runner = get_runner("static")
+            rows = []
+            for omitted in [None, *sources]:
+                included = [article for article in articles if article.source != omitted]
+                trace = runner(subject, provider="heuristic", fixture_articles=included)
+                rows.append({
+                    "Left out": omitted or "None (full pack)",
+                    "Articles": trace.report.article_count,
+                    "Frame": trace.report.final_label,
+                    "Cited spans": len(trace.bias_judgment.evidence),
+                })
+            st.table(rows)
+
+
 def _render_framing_brief(trace: PipelineTrace, elapsed: float) -> None:
     label = trace.report.final_label
     diversity = source_diversity(trace)
@@ -272,7 +303,7 @@ st.title("Framing Brief")
 st.caption("Turn a news topic into a concise read on framing, evidence, and what to check before sharing.")
 
 scenario_titles = demo_case_titles()
-initial_scenario = _query_value("scenario", "climate-policy")
+initial_scenario = _query_value("scenario", scenario_titles[0])
 initial_case = get_demo_case(initial_scenario)
 initial_mode = "Live search" if _query_value("mode", "story") == "live" else "Story pack"
 initial_provider = _query_value("provider", "heuristic")
@@ -302,6 +333,9 @@ else:
     st.write("Live search uses a GNews token if supplied. Without one, it uses query-filtered public RSS metadata.")
 
 fixture_articles = _selected_articles(mode, demo_case)
+
+if fixture_articles:
+    _render_source_comparison(subject, fixture_articles)
 
 with st.expander("Advanced: choose implementation", expanded=False):
     selected_impl = st.radio(

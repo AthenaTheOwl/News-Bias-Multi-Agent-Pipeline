@@ -29,6 +29,35 @@ def _article(title: str, source: str, text: str, *, url: str | None = None) -> A
 
 DEMO_CASES: tuple[DemoCase, ...] = (
     DemoCase(
+        slug="pjm-outage-warning-dec-2026",
+        title="Who might lose power? · Dec 16–18, 2026",
+        subject="How did the grid operator and two newsrooms describe the same outage warning?",
+        expected_label=None,
+        description=(
+            "PJM warned about summer 2027 in constrained parts of Maryland, D.C. and Northern Virginia. "
+            "Compare its operating condition with two newsrooms’ choices about whom to put first. "
+            "All three excerpts concern the same warning. No outage or human reference label is recorded here."
+        ),
+        articles=(
+            _article(
+                "Dec 16 · Grid conditions", "PJM",
+                "There are circumstances under which temporary and controlled customer outages could occur, "
+                "particularly in areas where both generation resources and transmission capability are limited.",
+                url="https://insidelines.pjm.com/we-are-at-a-reliability-crossroads/",
+            ),
+            _article(
+                "Dec 16 · Customers in the affected area", "Associated Press",
+                "Rolling outages could affect residential customers across parts of Maryland, northern Virginia and Washington.",
+                url="https://apnews.com/article/pjm-states-data-centers-power-electricity-transmission-outages-e7c300d2645e4e9cbeaa42231fc68a00",
+            ),
+            _article(
+                "Dec 18 · A summer deadline", "TechRadar",
+                "It warns blackouts could happen in summer 2027 unless something is done",
+                url="https://www.techradar.com/ai-platforms-assistants/us-power-grid-giant-warns-of-mid-2027-blackouts-over-ai-demand-controlled-customer-outages-could-hit-washington-dc-region-without-urgent-action",
+            ),
+        ),
+    ),
+    DemoCase(
         slug="coding-agent-costs-dec-2026",
         title="Three claims about coding-agent costs · Dec 1–7, 2026",
         subject="How do a product launch and two research abstracts frame coding-agent costs?",

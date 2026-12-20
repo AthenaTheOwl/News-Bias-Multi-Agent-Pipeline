@@ -26,7 +26,9 @@ The UI should lead with the brief. The implementation comparison belongs under t
 
 ## Read a published source pack
 
-Choose **Three claims about coding-agent costs** in the app to compare a product launch with two research abstracts from December 1–7, 2026. Each card contains a short excerpt and its original source. The papers tested different systems. A framing label for those excerpts carries no verdict on the publishers or the relative speed of their products. The other story packs retain their synthetic reference labels. [GitHub launch](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) · [HarnessTax](https://arxiv.org/abs/2612.05657v1) · [Freehand](https://arxiv.org/abs/2612.02442v1)
+The opening pack, **Who might lose power?**, follows a single December 16 grid warning. PJM names the conditions under which it might interrupt service. AP names the households exposed. TechRadar leads with the summer deadline. Open **What changes if one source is removed?** to read each passage in context, then **Compare source selections** to see which judgments survive each omission. The comparison works offline and runs the same keyword rules on every row. [PJM](https://insidelines.pjm.com/we-are-at-a-reliability-crossroads/) · [Associated Press](https://apnews.com/article/pjm-states-data-centers-power-electricity-transmission-outages-e7c300d2645e4e9cbeaa42231fc68a00) · [TechRadar](https://www.techradar.com/ai-platforms-assistants/us-power-grid-giant-warns-of-mid-2027-blackouts-over-ai-demand-controlled-customer-outages-could-hit-washington-dc-region-without-urgent-action)
+
+Choose **Three claims about coding-agent costs** to compare a December 1–7 product launch and two research abstracts. The papers tested different systems. Both published packs leave the reference label open. The four fictional packs retain their synthetic controls. [GitHub launch](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) · [HarnessTax](https://arxiv.org/abs/2612.05657v1) · [Freehand](https://arxiv.org/abs/2612.02442v1)
 
 ## Live app
 
