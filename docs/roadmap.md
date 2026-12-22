@@ -2,7 +2,7 @@
 
 ## End state
 
-The repo should be a small public showcase that a visitor can understand
+The repo should be a small public demo that a visitor can understand
 in five minutes:
 
 1. open the Streamlit app
