@@ -29,6 +29,34 @@ def _article(title: str, source: str, text: str, *, url: str | None = None) -> A
 
 DEMO_CASES: tuple[DemoCase, ...] = (
     DemoCase(
+        slug="pjm-auction-shortfall-dec-2026",
+        title="Who caused the shortfall? · Dec 22–23, 2026",
+        subject="How do three parties explain the same PJM capacity auction shortfall?",
+        expected_label=None,
+        description=(
+            "PJM's December 22 auction fell 16,313 MW short of its reliability requirement. "
+            "The grid operator, its market monitor and a coal trade group each name a different cause. "
+            "The monitor and the trade group are quoted from news reports. No human reference label is recorded here."
+        ),
+        articles=(
+            _article(
+                "Dec 22 · More demand, less supply", "PJM",
+                "The increased shortfall is driven by a combination of increased demand and reduced supply.",
+                url="https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf#page=6",
+            ),
+            _article(
+                "Dec 23 · Data center connections", "Market monitor, quoted by Bisnow",
+                "a predictable self-inflicted wound that is the direct result of interconnecting large data center loads",
+                url="https://www.bisnow.com/news/national/data-center-power/swamped-by-data-centers-the-largest-us-grid-falls-far-short-of-securing-enough-power",
+            ),
+            _article(
+                "Dec 23 · Coal plant retirements", "America's Power, quoted by Utility Dive",
+                "These coal plants have been forced by environmental rules and litigation to retire",
+                url="https://www.utilitydive.com/news/pjm-auction-falls-16-gw-short-of-reliability-requirement-prices-hit-cap-ag/886687/",
+            ),
+        ),
+    ),
+    DemoCase(
         slug="pjm-outage-warning-dec-2026",
         title="Who might lose power? · Dec 16–18, 2026",
         subject="How did the grid operator and two newsrooms describe the same outage warning?",
